@@ -1,0 +1,665 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080808">
+<meta name="google-site-verification" content="XWf6OOLDaEIYY1qzo8JPEnIRw9fllyeb6rPT8HZWEIY">
+<title>KJBM MINDS | Official Community</title>
+<style>
+:root{--black:#080808;--panel:#141414;--gold:#d4af37;--gold2:#f3d77d;--line:#493a18;--white:#f7f5ed;--muted:#aaa}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#33270c,#111 38%,var(--black) 75%);color:var(--white);font:16px/1.55 Arial,sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer}header{position:sticky;top:0;z-index:20;background:#080808ed;border-bottom:1px solid var(--line)}
+.head{max-width:1250px;margin:auto;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-size:1.35rem;font-weight:900;letter-spacing:2px;color:var(--gold)}.brand small{display:block;font-size:.58rem;letter-spacing:4px;color:#eee}
+.menu{display:none;background:#171717;border:1px solid var(--line);color:var(--gold);padding:9px 12px;border-radius:8px}.nav{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:5px}
+.nav button{background:transparent;color:#eee;border:1px solid transparent;border-radius:8px;padding:8px 10px;font-size:.82rem}.nav button:hover,.nav button.active{color:var(--gold2);border-color:var(--line);background:#d4af3712}
+main{max-width:1250px;margin:auto;padding:24px 18px 65px}.page{display:none}.page.active{display:block}
+.hero{min-height:420px;padding:55px 7%;display:flex;align-items:center;border:1px solid #66521e;border-radius:22px;background:linear-gradient(100deg,#080808f5,#090909a6),radial-gradient(circle at 85% 20%,#80601b,#151006 58%);box-shadow:0 20px 65px #0009}
+.eyebrow{color:var(--gold2);font-weight:bold;letter-spacing:4px;text-transform:uppercase;font-size:.76rem}.hero h1{font-size:clamp(2.5rem,7vw,5.2rem);line-height:1.02;margin:15px 0}.hero h1 span{color:var(--gold)}.hero p{max-width:680px;color:#ddd;font-size:1.08rem}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.btn{border:1px solid var(--gold);border-radius:9px;padding:10px 16px;font-weight:bold;background:linear-gradient(130deg,#f3d77d,#b58c20);color:#111}.btn.alt{background:transparent;color:var(--gold2)}.btn.danger{background:#21160b;color:#f3d77d;border-color:#80651f}.btn:disabled{opacity:.5;cursor:not-allowed}
+.section{margin-top:25px}.section-title{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.section-title h2,h2{color:var(--gold2)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:15px}
+.card{background:linear-gradient(145deg,#191919,#0e0e0e);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 8px 25px #0005}.card h3{color:var(--gold2);margin-top:0}.muted,.small{color:var(--muted)}.small{font-size:.86rem}
+input,textarea,select{width:100%;padding:12px;border:1px solid #66521e;border-radius:8px;background:#0d0d0d;color:#fff;outline:none;margin:5px 0 12px}
+input:focus,textarea:focus,select:focus{border-color:var(--gold2);box-shadow:0 0 0 2px #d4af3722}
+textarea{min-height:110px;resize:vertical}.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+label{color:#e8d28a;font-size:.9rem}.hidden{display:none!important}.notice{padding:12px;border:1px solid var(--line);border-radius:9px;background:#17130a;color:#e8d28a;margin:12px 0}
+.search-wrap{position:relative;max-width:720px}.search-wrap input{padding:15px 48px 15px 15px;font-size:1rem;border-radius:12px}.search-icon{position:absolute;right:15px;top:17px;color:var(--gold2)}
+.search-suggestions{margin-top:8px;border:1px solid #80651f;border-radius:10px;overflow:hidden;background:#101010;max-height:360px;overflow-y:auto;box-shadow:0 12px 28px #0009;z-index:12;position:relative}
+.search-suggestions:empty{display:none}
+.search-suggestion{display:block;width:100%;padding:12px;text-align:left;background:#101010;border:0;border-bottom:1px solid #493a18;color:#eee;cursor:pointer}
+.search-suggestion:last-child{border-bottom:0}
+.search-suggestion:hover,.search-suggestion.active{background:#2a220e}
+.search-suggestion strong{display:block;color:#f3d77d}
+.search-suggestion small{display:block;color:#aaa;margin-top:3px}
+.search-suggestion .search-tag{float:right;color:#d4af37;font-size:.72rem;border:1px solid #66521e;border-radius:20px;padding:2px 7px}
+.search-empty{padding:12px;color:#aaa}
+.search-results-list{display:grid;gap:10px;margin-top:14px}
+.search-result-card{padding:14px;border:1px solid var(--line);border-radius:10px;background:#141414;cursor:pointer}
+.search-result-card:hover{border-color:var(--gold)}
+.search-result-card h3{margin:0 0 5px;color:var(--gold2)}
+.search-result-card p{margin:0;color:#bbb}
+hr{border:0;border-top:1px solid var(--line);margin:20px 0}
+footer{border-top:1px solid var(--line);background:#080808;text-align:center;padding:25px 15px;color:#aaa}
+@media(max-width:850px){.menu{display:block}.nav{display:none;position:absolute;left:0;right:0;top:100%;background:#090909;border-bottom:1px solid var(--line);padding:12px;flex-direction:column;align-items:stretch}.nav.open{display:flex}.nav button{text-align:left;padding:11px}}
+@media(max-width:600px){main{padding:15px 12px 45px}.hero{padding:35px 22px;min-height:350px}.brand{font-size:1.1rem}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+ <div class="head">
+  <div class="brand">KJBM MINDS<small>LEARN • CONNECT • GROW</small></div>
+  <button class="menu" id="menuToggle" type="button" onclick="toggleMenu()">☰ MENU</button>
+  <nav class="nav" id="mainNav">
+   <button class="active" data-page="home" onclick="showPage('home')">Home</button>
+   <button data-page="about" onclick="showPage('about')">About Us</button>
+   <button data-page="news" onclick="showPage('news')">News</button>
+   <button data-page="materials" onclick="showPage('materials')">Materials</button>
+   <button data-page="photos" onclick="showPage('photos')">Photos</button>
+   <button data-page="videos" onclick="showPage('videos')">Videos</button>
+   <button data-page="documents" onclick="showPage('documents')">Documents</button>
+   <button data-page="community" onclick="showPage('community')">Community</button>
+   <button data-page="contact" onclick="showPage('contact')">Contact</button>
+   <button data-page="account" onclick="showPage('account')">Login / Register</button>
+   <button data-page="dashboard" onclick="showPage('dashboard')">Dashboard</button>
+   <button data-page="admin" onclick="showPage('admin')">Admin</button>
+  </nav>
+ </div>
+</header>
+
+<main>
+<section class="page active" id="home">
+ <div class="hero">
+  <div>
+   <div class="eyebrow">Welcome to the community</div>
+   <h1>Think. Learn.<br><span>Grow Together.</span></h1>
+   <p>KJBM MINDS is a learning and knowledge-sharing community where people connect, share educational resources, discover ideas and grow together.</p>
+   <div class="actions">
+    <button class="btn" onclick="showPage('account')">Join the Community</button>
+    <button class="btn alt" onclick="showPage('about')">Discover KJBM MINDS</button>
+   </div>
+  </div>
+ </div>
+
+ <div class="section">
+  <div class="section-title"><h2>Search KJBM MINDS</h2></div>
+  <p class="muted">Start typing to find news, posts, discussions, photos, videos, documents and member profiles.</p>
+  <div class="search-wrap">
+   <input id="homeSearchInput" type="search" placeholder="Search anything in KJBM MINDS..." autocomplete="off">
+   <span class="search-icon">⌕</span>
+   <div class="search-suggestions" id="homeSearchResults"></div>
+  </div>
+  <div class="actions"><button class="btn" onclick="runSearch('homeSearchInput','homeSearchResults')">Search</button></div>
+ </div>
+
+ <div class="section">
+  <h2>Explore KJBM MINDS</h2>
+  <div class="grid">
+   <div class="card"><h3>Educational Materials</h3><p class="muted">Discover learning resources and useful study materials.</p><button class="btn alt" onclick="showPage('materials')">Explore</button></div>
+   <div class="card"><h3>Photos and Videos</h3><p class="muted">View shared pictures and educational videos.</p><button class="btn alt" onclick="showPage('photos')">View Gallery</button></div>
+   <div class="card"><h3>Community</h3><p class="muted">Connect with members and join discussions.</p><button class="btn alt" onclick="showPage('community')">Visit Community</button></div>
+   <div class="card"><h3>News and Announcements</h3><p class="muted">Keep up with the latest community updates.</p><button class="btn alt" onclick="showPage('news')">Read News</button></div>
+  </div>
+ </div>
+</section>
+
+<section class="page" id="about">
+ <div class="card">
+  <div class="eyebrow">About us</div>
+  <h1>KJBM MINDS</h1>
+  <p>KJBM MINDS is an educational and community platform created to encourage learning, creativity, knowledge sharing and meaningful connections.</p>
+  <h2>Our Vision</h2><p>To build a community where knowledge is accessible and people are encouraged to learn, share and grow.</p>
+  <h2>Our Mission</h2><p>To provide a platform for sharing educational resources, ideas, announcements, media and discussions.</p>
+  <h2>Our Values</h2><p>Learning, respect, creativity, teamwork, responsibility and innovation.</p>
+ </div>
+</section>
+
+<section class="page" id="news">
+ <div class="section-title"><h1>News and Announcements</h1></div>
+ <div id="newsList" class="grid"><div class="card muted">Loading news...</div></div>
+</section>
+
+<section class="page" id="materials">
+ <h1>Educational Materials</h1>
+ <p class="muted">Browse educational resources shared by the community.</p>
+ <div id="materialsList" class="grid"><div class="card muted">Loading materials...</div></div>
+</section>
+
+<section class="page" id="photos">
+ <h1>Photo Gallery</h1>
+ <p class="muted">Photos shared by KJBM MINDS members.</p>
+ <div id="photosList" class="grid"><div class="card muted">Loading photos...</div></div>
+</section>
+
+<section class="page" id="videos">
+ <h1>Educational Videos</h1>
+ <p class="muted">Watch videos shared with the community.</p>
+ <div id="videosList" class="grid"><div class="card muted">Loading videos...</div></div>
+</section>
+
+<section class="page" id="documents">
+ <h1>Documents and Downloads</h1>
+ <p class="muted">Find and download documents shared by members.</p>
+ <div id="documentsList" class="grid"><div class="card muted">Loading documents...</div></div>
+</section>
+
+<section class="page" id="community">
+ <h1>Community Discussions</h1>
+ <p class="muted">Share ideas and participate in discussions.</p>
+ <div id="communityList" class="grid"><div class="card muted">Loading community posts...</div></div>
+ <div class="card section">
+  <h2>Start a Discussion</h2>
+  <form id="discussionForm">
+   <label for="discussionTitle">Discussion title</label>
+   <input id="discussionTitle" required maxlength="120" placeholder="Enter a title">
+   <label for="discussionBody">Your message</label>
+   <textarea id="discussionBody" required maxlength="3000" placeholder="Share your thoughts..."></textarea>
+   <button class="btn" type="submit">Publish Discussion</button>
+  </form>
+ </div>
+</section>
+
+<section class="page" id="contact">
+ <div class="card">
+  <h1>Contact KJBM MINDS</h1>
+  <p>Send us a message, question or suggestion.</p>
+  <form id="contactForm">
+   <label for="contactName">Your name</label><input id="contactName" required maxlength="100">
+   <label for="contactEmail">Email address</label><input id="contactEmail" type="email" required>
+   <label for="contactMessage">Message</label><textarea id="contactMessage" required maxlength="3000"></textarea>
+   <button class="btn" type="submit">Send Message</button>
+  </form>
+  <p class="small" id="contactStatus"></p>
+ </div>
+</section>
+
+<section class="page" id="account">
+ <div class="grid">
+  <div class="card">
+   <h2>Member Login</h2>
+   <form id="loginForm">
+    <label for="loginEmail">Email address</label><input id="loginEmail" type="email" required autocomplete="email">
+    <label for="loginPassword">Password</label><input id="loginPassword" type="password" required autocomplete="current-password">
+    <button class="btn" type="submit">Sign In</button>
+    <button class="btn alt" type="button" id="forgotPassword">Forgot Password?</button>
+   </form>
+   <p id="loginStatus" class="small"></p>
+  </div>
+  <div class="card">
+   <h2>Create Account</h2>
+   <form id="registerForm">
+    <label for="registerName">Full name</label><input id="registerName" required maxlength="100">
+    <label for="registerEmail">Email address</label><input id="registerEmail" type="email" required autocomplete="email">
+    <label for="registerPassword">Create password</label><input id="registerPassword" type="password" required minlength="6" autocomplete="new-password">
+    <button class="btn" type="submit">Register</button>
+   </form>
+   <p id="registerStatus" class="small"></p>
+  </div>
+ </div>
+</section>
+
+<section class="page" id="dashboard">
+ <h1>Member Dashboard</h1>
+ <div class="card">
+  <p id="welcomeUser">Please sign in to access your dashboard.</p>
+  <button class="btn danger" id="signOutButton">Sign Out</button>
+ </div>
+ <div class="grid section">
+  <div class="card">
+   <h2>Share a File</h2>
+   <form id="uploadForm">
+    <label for="uploadTitle">Title</label><input id="uploadTitle" required maxlength="150">
+    <label for="uploadDescription">Description</label><textarea id="uploadDescription" maxlength="1000"></textarea>
+    <label for="uploadFile">Choose photo, video or document</label><input id="uploadFile" type="file" required>
+    <label for="uploadKind">File category</label>
+    <select id="uploadKind" required>
+     <option value="image">Photo</option>
+     <option value="video">Video</option>
+     <option value="raw">Document</option>
+    </select>
+    <button class="btn" type="submit">Upload</button>
+   </form>
+   <p id="uploadStatus" class="small"></p>
+  </div>
+  <div class="card">
+   <h2>My Account</h2>
+   <p class="muted">You can sign out securely using the button above.</p>
+  </div>
+ </div>
+</section>
+
+<section class="page" id="admin">
+ <h1>Admin Dashboard</h1>
+ <div class="card">
+  <p id="adminStatus">Administrator access is required.</p>
+ </div>
+ <div id="adminContent" class="hidden">
+  <div class="grid">
+   <div class="card">
+    <h2>Publish News</h2>
+    <form id="newsForm">
+     <label for="newsTitle">News title</label><input id="newsTitle" required maxlength="150">
+     <label for="newsBody">News content</label><textarea id="newsBody" required maxlength="5000"></textarea>
+     <button class="btn" type="submit">Publish News</button>
+    </form>
+    <p id="newsStatus" class="small"></p>
+   </div>
+   <div class="card">
+    <h2>Admin Information</h2>
+    <p class="muted">Use this area to manage community announcements and content.</p>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="brand">KJBM MINDS</div>
+ <p>Learn • Connect • Grow</p>
+ <p class="small">© <span id="year"></span> KJBM MINDS. All rights reserved.</p>
+</footer>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+const FIREBASE_CONFIG={
+ apiKey:"AIzaSyBq41YUdJcsDUHNtBpEdv7JdF5D87dYp6k",
+ authDomain:"kjbm-minds.firebaseapp.com",
+ projectId:"kjbm-minds",
+ storageBucket:"kjbm-minds.firebasestorage.app",
+ messagingSenderId:"227909064382",
+ appId:"1:227909064382:web:586232a2233804565a70ef",
+ measurementId:"G-9KVQBP569S"
+};
+const CLOUDINARY_CLOUD="ldrdbzqf";
+const CLOUDINARY_PRESETS={
+ image:"kjbm_photos",
+ video:"kjbm_videos",
+ raw:"kjbm_documents"
+};
+const ADMIN_EMAIL="johnmiraclekb652@gmail.com";
+
+let auth=null,db=null,currentUser=null;
+const $=id=>document.getElementById(id);
+const safe=value=>String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+
+function toggleMenu(){$("mainNav").classList.toggle("open")}
+function showPage(page){
+ document.querySelectorAll(".page").forEach(el=>el.classList.remove("active"));
+ const target=$(page);if(target)target.classList.add("active");
+ document.querySelectorAll(".nav button").forEach(btn=>btn.classList.toggle("active",btn.dataset.page===page));
+ $("mainNav").classList.remove("open");
+ if(page==="news")loadCollection("news","newsList");
+ if(page==="materials")loadCollection("uploads","materialsList","raw");
+ if(page==="photos")loadCollection("uploads","photosList","image");
+ if(page==="videos")loadCollection("uploads","videosList","video");
+ if(page==="documents")loadCollection("uploads","documentsList","raw");
+ if(page==="community")loadCollection("discussions","communityList");
+ if(page==="dashboard")updateInterface();
+ if(page==="admin")updateInterface();
+ window.scrollTo(0,0);
+}
+
+function invalidateSearchCache(){searchCache=null;searchCacheTime=0}
+
+function init(){
+ try{
+  if(!firebase.apps.length)firebase.initializeApp(FIREBASE_CONFIG);
+  auth=firebase.auth();
+  db=firebase.firestore();
+  auth.onAuthStateChanged(async user=>{
+   currentUser=user||null;
+   updateInterface();
+  });
+ }catch(error){console.error("Firebase initialization error:",error)}
+}
+
+function updateInterface(){
+ const user=currentUser;
+ if($("welcomeUser"))$("welcomeUser").textContent=user?"Signed in as "+(user.displayName||user.email):"Please sign in to access your dashboard.";
+ const isAdmin=!!user&&user.email.toLowerCase()===ADMIN_EMAIL.toLowerCase();
+ if($("adminContent"))$("adminContent").classList.toggle("hidden",!isAdmin);
+ if($("adminStatus"))$("adminStatus").textContent=isAdmin?"Administrator access granted.":"Sign in with the administrator account to access this area.";
+}
+
+async function loadCollection(collection,elementId,kindFilter){
+ const container=$(elementId);if(!container||!db)return;
+ container.innerHTML='<div class="card muted">Loading...</div>';
+ try{
+  let query=db.collection(collection).limit(60);
+  const snapshot=await query.get();
+  let docs=snapshot.docs.map(doc=>({id:doc.id,...doc.data()}));
+  if(kindFilter)docs=docs.filter(item=>item.kind===kindFilter);
+  if(collection==="uploads"&&kindFilter==="raw"&&elementId==="materialsList"){
+   docs=docs.filter(item=>item.category==="material"||item.type==="material");
+  }
+  docs.sort((a,b)=>timestampValue(b.createdAt)-timestampValue(a.createdAt));
+  if(!docs.length){container.innerHTML='<div class="card muted">Nothing has been shared here yet.</div>';return}
+  container.innerHTML=docs.map(item=>renderContentCard(item,collection)).join("");
+ }catch(error){
+  console.error(error);
+  container.innerHTML='<div class="card muted">Unable to load content. Please check your Firestore rules.</div>';
+ }
+}
+
+function timestampValue(value){
+ if(!value)return 0;
+ if(value.seconds)return value.seconds;
+ if(typeof value.toMillis==="function")return value.toMillis()/1000;
+ const parsed=Date.parse(value);return Number.isNaN(parsed)?0:parsed/1000;
+}
+
+function renderContentCard(item,collection){
+ const title=safe(item.title||item.name||"Untitled");
+ const description=safe(item.description||item.body||item.message||"");
+ const url=safe(item.url||item.secure_url||item.downloadURL||"");
+ const kind=item.kind||"";
+ let media="";
+ if(url&&kind==="image")media='<img src="'+url+'" alt="'+title+'" loading="lazy" style="width:100%;max-height:240px;object-fit:cover;border-radius:9px">';
+ else if(url&&kind==="video")media='<video src="'+url+'" controls preload="metadata" style="width:100%;border-radius:9px"></video>';
+ const download=url?'<p><a class="btn alt" href="'+url+'" target="_blank" rel="noopener">Open / Download</a></p>':"";
+ return '<article class="card">'+media+'<h3>'+title+'</h3><p class="muted">'+description+'</p>'+download+'<p class="small">Shared by '+safe(item.authorName||item.name||"KJBM MINDS member")+'</p></article>';
+}
+
+$("loginForm").addEventListener("submit",async event=>{
+ event.preventDefault();if(!auth)return;
+ $("loginStatus").textContent="Signing in...";
+ try{
+  await auth.signInWithEmailAndPassword($("loginEmail").value.trim(),$("loginPassword").value);
+  $("loginStatus").textContent="Login successful.";
+  showPage("dashboard");
+ }catch(error){$("loginStatus").textContent=error.message}
+});
+
+$("registerForm").addEventListener("submit",async event=>{
+ event.preventDefault();if(!auth||!db)return;
+ $("registerStatus").textContent="Creating account...";
+ try{
+  const name=$("registerName").value.trim(),email=$("registerEmail").value.trim();
+  const credential=await auth.createUserWithEmailAndPassword(email,$("registerPassword").value);
+  await credential.user.updateProfile({displayName:name});
+  await db.collection("publicProfiles").doc(credential.user.uid).set({
+   name:name,createdAt:firebase.firestore.FieldValue.serverTimestamp()
+  });
+  $("registerStatus").textContent="Account created successfully.";
+  invalidateSearchCache();showPage("dashboard");
+ }catch(error){$("registerStatus").textContent=error.message}
+});
+
+$("forgotPassword").addEventListener("click",async()=>{
+ if(!auth)return;
+ const email=$("loginEmail").value.trim();
+ if(!email){$("loginStatus").textContent="Enter your email address first.";return}
+ try{await auth.sendPasswordResetEmail(email);$("loginStatus").textContent="Password reset email sent."}
+ catch(error){$("loginStatus").textContent=error.message}
+});
+
+$("signOutButton").addEventListener("click",async()=>{
+ if(!auth)return;
+ try{await auth.signOut();showPage("home")}catch(error){alert(error.message)}
+});
+
+$("discussionForm").addEventListener("submit",async event=>{
+ event.preventDefault();
+ if(!currentUser){alert("Please sign in first.");showPage("account");return}
+ try{
+  await db.collection("discussions").add({
+   title:$("discussionTitle").value.trim(),
+   body:$("discussionBody").value.trim(),
+   authorName:currentUser.displayName||currentUser.email,
+   authorId:currentUser.uid,
+   createdAt:firebase.firestore.FieldValue.serverTimestamp()
+  });
+  $("discussionForm").reset();invalidateSearchCache();loadCollection("discussions","communityList");
+  alert("Discussion published.");
+ }catch(error){alert(error.message)}
+});
+
+$("newsForm").addEventListener("submit",async event=>{
+ event.preventDefault();
+ if(!currentUser||currentUser.email.toLowerCase()!==ADMIN_EMAIL.toLowerCase()){alert("Administrator access required.");return}
+ try{
+  await db.collection("news").add({
+   title:$("newsTitle").value.trim(),
+   body:$("newsBody").value.trim(),
+   authorName:currentUser.displayName||currentUser.email,
+   createdAt:firebase.firestore.FieldValue.serverTimestamp()
+  });
+  $("newsForm").reset();$("newsStatus").textContent="News published successfully.";
+  invalidateSearchCache();loadCollection("news","newsList");
+ }catch(error){$("newsStatus").textContent=error.message}
+});
+
+$("contactForm").addEventListener("submit",async event=>{
+ event.preventDefault();
+ if(!db){$("contactStatus").textContent="The service is not ready. Try again later.";return}
+ try{
+  await db.collection("contactMessages").add({
+   name:$("contactName").value.trim(),
+   email:$("contactEmail").value.trim(),
+   message:$("contactMessage").value.trim(),
+   createdAt:firebase.firestore.FieldValue.serverTimestamp()
+  });
+  $("contactForm").reset();$("contactStatus").textContent="Your message has been sent.";
+ }catch(error){$("contactStatus").textContent="Unable to send: "+error.message}
+});
+
+$("uploadForm").addEventListener("submit",async event=>{
+ event.preventDefault();
+ if(!currentUser){alert("Please sign in first.");showPage("account");return}
+ const file=$("uploadFile").files[0],kind=$("uploadKind").value;
+ if(!file)return;
+ const status=$("uploadStatus");status.textContent="Uploading...";
+ try{
+  const preset=CLOUDINARY_PRESETS[kind];
+  if(!preset)throw new Error("Invalid upload category.");
+  const endpoint="https://api.cloudinary.com/v1_1/"+CLOUDINARY_CLOUD+"/"+(kind==="raw"?"raw":kind==="video"?"video":"image")+"/upload";
+  const data=new FormData();data.append("file",file);data.append("upload_preset",preset);
+  const response=await fetch(endpoint,{method:"POST",body:data});
+  const result=await response.json();
+  if(!response.ok)throw new Error(result.error?.message||"Cloudinary upload failed.");
+  await db.collection("uploads").add({
+   title:$("uploadTitle").value.trim(),
+   description:$("uploadDescription").value.trim(),
+   url:result.secure_url,
+   publicId:result.public_id,
+   kind:kind,
+   format:result.format||"",
+   authorName:currentUser.displayName||currentUser.email,
+   authorId:currentUser.uid,
+   createdAt:firebase.firestore.FieldValue.serverTimestamp()
+  });
+  $("uploadForm").reset();status.textContent="Upload completed successfully.";
+  invalidateSearchCache();
+ }catch(error){console.error(error);status.textContent="Upload failed: "+error.message}
+});
+
+$("year").textContent=new Date().getFullYear();
+
+/* ===========================
+   KJBM MINDS LIVE SEARCH
+   =========================== */
+let searchCache=null;
+let searchCacheTime=0;
+let searchLoading=null;
+const SEARCH_CACHE_DURATION=10000;
+const SEARCH_COLLECTIONS=[
+ {name:"news",label:"News",page:"news"},
+ {name:"posts",label:"Posts",page:"community"},
+ {name:"discussions",label:"Discussions",page:"community"},
+ {name:"uploads",label:"Files",page:"documents"},
+ {name:"publicProfiles",label:"Members",page:"community"}
+];
+
+function normalizeSearchText(value){
+ return String(value||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim();
+}
+
+async function getSearchData(forceRefresh=false){
+ if(!db)return [];
+ if(!forceRefresh&&searchCache&&Date.now()-searchCacheTime<SEARCH_CACHE_DURATION)return searchCache;
+ if(searchLoading)return searchLoading;
+ searchLoading=(async()=>{
+  const combined=[];
+  const snapshots=await Promise.all(SEARCH_COLLECTIONS.map(async collection=>{
+   try{return await db.collection(collection.name).limit(300).get()}
+   catch(error){console.warn("Search could not read "+collection.name,error);return null}
+  }));
+  snapshots.forEach((snapshot,index)=>{
+   if(!snapshot)return;
+   const source=SEARCH_COLLECTIONS[index];
+   snapshot.docs.forEach(doc=>{
+    const data=doc.data()||{};
+    const title=data.title||data.name||data.displayName||data.authorName||"Untitled";
+    const description=data.description||data.body||data.message||data.email||"";
+    const kind=data.kind||"";
+    let page=source.page;
+    if(source.name==="uploads"){
+     page=kind==="image"?"photos":kind==="video"?"videos":"documents";
+    }
+    combined.push({
+     id:doc.id,
+     collection:source.name,
+     label:source.label,
+     page:page,
+     title:String(title),
+     description:String(description),
+     kind:kind,
+     url:data.url||data.secure_url||data.downloadURL||"",
+     authorName:data.authorName||data.name||"",
+     createdAt:data.createdAt||null
+    });
+   });
+  });
+  searchCache=combined;
+  searchCacheTime=Date.now();
+  return combined;
+ })();
+ try{return await searchLoading}
+ finally{searchLoading=null}
+}
+
+function scoreSearchItem(item,query){
+ const title=normalizeSearchText(item.title);
+ const description=normalizeSearchText(item.description);
+ const author=normalizeSearchText(item.authorName);
+ if(title===query)return 100;
+ if(title.startsWith(query))return 80;
+ if(title.includes(query))return 60;
+ if(author.includes(query))return 40;
+ if(description.includes(query))return 20;
+ return 0;
+}
+
+function searchMatches(items,query){
+ return items.map(item=>({...item,score:scoreSearchItem(item,query)}))
+  .filter(item=>item.score>0)
+  .sort((a,b)=>b.score-a.score||timestampValue(b.createdAt)-timestampValue(a.createdAt));
+}
+
+function renderSearchSuggestions(target,results,query){
+ if(!target)return;
+ if(!query){target.innerHTML="";return}
+ if(!results.length){
+  target.innerHTML='<div class="search-empty">No matching content found.</div>';
+  return;
+ }
+ target.innerHTML=results.slice(0,8).map((item,index)=>
+  '<button type="button" class="search-suggestion" data-result-index="'+index+'">'+
+  '<span class="search-tag">'+safe(item.label)+'</span>'+
+  '<strong>'+safe(item.title)+'</strong>'+
+  '<small>'+safe(item.description.slice(0,110))+'</small>'+
+  '</button>'
+ ).join("");
+ target.querySelectorAll(".search-suggestion").forEach((button,index)=>{
+  button.addEventListener("click",()=>openSearchItem(results[index]));
+ });
+}
+
+function openSearchItem(item){
+ if(!item)return;
+ showPage(item.page);
+ if(item.url&&(item.kind==="image"||item.kind==="video")){
+  window.open(item.url,"_blank","noopener");
+ }
+}
+
+async function performLiveSearch(inputId,targetId){
+ const input=$(inputId),target=$(targetId);
+ if(!input||!target)return;
+ const query=normalizeSearchText(input.value);
+ if(query.length<1){target.innerHTML="";return}
+ if(!db){target.innerHTML='<div class="search-empty">Search is loading. Please try again.</div>';return}
+ target.innerHTML='<div class="search-empty">Searching...</div>';
+ try{
+  const data=await getSearchData();
+  const results=searchMatches(data,query);
+  renderSearchSuggestions(target,results,query);
+ }catch(error){
+  console.error("Search error:",error);
+  target.innerHTML='<div class="search-empty">Search could not be completed. Check your internet connection and Firestore rules.</div>';
+ }
+}
+
+function renderFullSearchResults(targetId,results,query){
+ const target=$(targetId);if(!target)return;
+ if(!results.length){
+  target.innerHTML='<div class="search-empty">No results found for "'+safe(query)+'".</div>';
+  return;
+ }
+ target.innerHTML='<div class="search-results-list">'+results.slice(0,50).map((item,index)=>
+  '<article class="search-result-card" data-result-index="'+index+'">'+
+  '<span class="search-tag">'+safe(item.label)+'</span>'+
+  '<h3>'+safe(item.title)+'</h3>'+
+  '<p>'+safe(item.description.slice(0,220))+'</p>'+
+  '</article>'
+ ).join("")+'</div>';
+ target.querySelectorAll(".search-result-card").forEach((card,index)=>{
+  card.addEventListener("click",()=>openSearchItem(results[index]));
+ });
+}
+
+async function runSearch(inputId,targetId){
+ const input=$(inputId),target=$(targetId);
+ if(!input||!target)return;
+ const query=normalizeSearchText(input.value);
+ if(!query){target.innerHTML='<div class="search-empty">Type something to search.</div>';return}
+ target.innerHTML='<div class="search-empty">Searching...</div>';
+ try{
+  const data=await getSearchData();
+  const results=searchMatches(data,query);
+  renderFullSearchResults(targetId,results,query);
+ }catch(error){
+  console.error(error);
+  target.innerHTML='<div class="search-empty">Unable to search right now.</div>';
+ }
+}
+
+function initializeKJBMSearch(){
+ const searchInputs=[
+  ["homeSearchInput","homeSearchResults"],
+  ["siteSearchInput","siteSearchResults"]
+ ];
+ searchInputs.forEach(([inputId,targetId])=>{
+  const input=$(inputId),target=$(targetId);
+  if(!input||!target)return;
+  let debounceTimer=null;
+  input.addEventListener("input",()=>{
+   clearTimeout(debounceTimer);
+   debounceTimer=setTimeout(()=>performLiveSearch(inputId,targetId),180);
+  });
+  input.addEventListener("keydown",event=>{
+   if(event.key==="Escape"){target.innerHTML="";return}
+   if(event.key==="Enter"){event.preventDefault();runSearch(inputId,targetId)}
+   if(event.key==="ArrowDown"){
+    const first=target.querySelector(".search-suggestion");
+    if(first){event.preventDefault();first.focus()}
+   }
+  });
+ });
+}
+function openSearchResult(page){showPage(page)}
+initializeKJBMSearch();
+init();
+</script>
+</body></html>
